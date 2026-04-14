@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><%= title %></title>
+<link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+<body>
+    <h1><%= title %></h1>
+    <p>Welcome to <%= title %></p>
+
+    <form action="/submit" method="POST">
+        <% questions.forEach(function(question, qIndex) { %>
+        <h3> <%= question.id %> <%= question.text %></h3>
+
+        <% question.options.forEach(function(option, optionIndex) { %>
+            <div>
+                <input type="radio" name="q<%= qIndex+1%>" value="<%= optionIndex%>" required>
+                <%= option %>
+            </div>
+
+        <% }) %>
+        <% }) %>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
